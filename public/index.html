@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daivik Insurance | Premium Coverage</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <!-- Toastify for advanced notifications -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+        crossorigin="anonymous">
+
+    <style>
+        /* CSS Variables & Dark Mode System */
+        :root[data-theme="light"] {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0f172a;
+            --accent: #38bdf8;
+            --bg-color: #f8fafc;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --footer-bg: #0f172a;
+            --nav-text: #334155;
+            --whatsapp: #25D366;
+            --box-shadow: rgba(0, 0, 0, 0.05);
+        }
+
+        :root[data-theme="dark"] {
+            --primary: #3b82f6;
+            --primary-dark: #60a5fa;
+            --secondary: #f8fafc;
+            --accent: #0ea5e9;
+            --bg-color: #0f172a;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(15, 23, 42, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(30, 41, 59, 0.8);
+            --footer-bg: #020617;
+            --nav-text: #f8fafc;
+            --whatsapp: #25D366;
+            --box-shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .navbar-brand {
+            font-family: 'Outfit', sans-serif;
+            color: var(--secondary);
+        }
+
+        .d-none {
+            display: none !important;
+        }
+
+        /* Background pattern */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: radial-gradient(var(--primary) 0.5px, transparent 0.5px);
+            background-size: 30px 30px;
+            opacity: 0.05;
+            z-index: -3;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: 0 4px 30px var(--box-shadow);
+            transition: all 0.4s;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 26px;
+            color: var(--primary) !important;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar-brand span {
+            color: var(--secondary);
+            transition: 0.4s;
+        }
+
+        .nav-link {
+            color: var(--nav-text) !important;
+            font-weight: 500;
+            margin: 0 12px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -5px;
+            left: 0;
+            background: var(--primary);
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--primary) !important;
+            font-weight: 700;
+        }
+
+        .theme-btn {
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: var(--secondary);
+            cursor: pointer;
+            transition: 0.3s;
+            margin-right: 15px;
+        }
+
+        .theme-btn:hover {
+            color: var(--primary);
+            transform: rotate(15deg);
+        }
+
+        .btn-login {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            padding: 8px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            border: 1px solid rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-login:hover {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 8px 15px rgba(37, 99, 235, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hero */
+        .hero-section {
+            padding: 120px 0 70px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-badge {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            animation: pulseBadge 2s infinite;
+        }
+
+        @keyframes pulseBadge {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(37, 99, 235, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+            }
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--secondary);
+            line-height: 1.3;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .text-muted {
+            color: var(--text-muted) !important;
+        }
+
+        /* Advanced 3D Cards */
+        .insurance-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px 20px;
+            transition: all 0.4s;
+            cursor: pointer;
+            height: 100%;
+            position: relative;
+            box-shadow: 0 15px 35px var(--box-shadow);
+            overflow: hidden;
+            z-index: 1;
+            /* 3D Transform is handled by VanillaTilt JS */
+            transform-style: preserve-3d;
+        }
+
+        .insurance-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, transparent 100%);
+            z-index: -1;
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .insurance-card:hover {
+            border-color: rgba(37, 99, 235, 0.4);
+        }
+
+        .insurance-card:hover::before {
+            opacity: 1;
+        }
+
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background: rgba(37, 99, 235, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: 0.5s;
+            transform: translateZ(30px);
+        }
+
+        .insurance-card:hover .icon-wrapper {
+            background: var(--primary);
+            transform: translateZ(50px) rotate(10deg) scale(1.1);
+        }
+
+        .insurance-card i {
+            font-size: 35px;
+            color: var(--primary);
+            transition: 0.4s;
+        }
+
+        .insurance-card:hover i {
+            color: #fff;
+        }
+
+        .insurance-card h6 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin: 0;
+            transform: translateZ(20px);
+            transition: 0.4s;
+        }
+
+        .discount-tag {
+            position: absolute;
+            top: 15px;
+            right: -35px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 35px;
+            transform: rotate(45deg) translateZ(10px);
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Glass Form */
+        .glass-box {
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 24px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 30px 60px var(--box-shadow);
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: 0.4s;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 14px 20px;
+            font-size: 15px;
+            transition: 0.3s;
+            color: var(--text-main);
+        }
+
+        [data-theme="dark"] .form-control {
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+        }
+
+        .form-control:focus {
+            background: var(--bg-color);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+            border-color: var(--primary);
+        }
+
+        .btn-submit-pb {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border: none;
+            padding: 18px;
+            font-weight: 700;
+            border-radius: 12px;
+            width: 100%;
+            font-size: 16px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit-pb::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-submit-pb:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-submit-pb:hover::after {
+            left: 100%;
+        }
+
+        /* Advantage */
+        .advantage-section {
+            padding: 100px 0;
+        }
+
+        .adv-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px 25px;
+            text-align: center;
+            height: 100%;
+            transition: 0.4s;
+            box-shadow: 0 10px 30px var(--box-shadow);
+        }
+
+        .adv-card:hover {
+            border-color: rgba(37, 99, 235, 0.3);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.1);
+            transform: translateY(-8px);
+        }
+
+        .adv-icon {
+            font-size: 45px;
+            color: var(--accent);
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        /* FAQ */
+        .faq-section {
+            padding: 80px 0;
+            background: linear-gradient(to right, rgba(37, 99, 235, 0.03), rgba(56, 189, 248, 0.03));
+            border-radius: 40px;
+            margin: 40px 0;
+        }
+
+        .accordion-button {
+            font-weight: 700;
+            color: var(--secondary);
+            padding: 20px 25px;
+            border-radius: 16px !important;
+            transition: 0.4s;
+            background: var(--card-bg);
+            box-shadow: 0 5px 15px var(--box-shadow);
+            margin-bottom: 15px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+            border: none;
+        }
+
+        .accordion-item {
+            border: none;
+            background: transparent;
+        }
+
+        .accordion-body {
+            background: transparent;
+            padding: 0 25px 25px;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        [data-theme="dark"] .accordion-button::after {
+            filter: invert(1);
+        }
+
+        [data-theme="dark"] .accordion-button:not(.collapsed)::after {
+            filter: invert(0);
+        }
+
+        /* Help block */
+        .help-block {
+            background: var(--card-bg);
+            border-color: var(--glass-border) !important;
+            transition: 0.4s;
+        }
+
+        /* Floating Action Buttons */
+        .fab-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .fab-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 28px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            transition: 0.3s;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .fab-whatsapp {
+            background: var(--whatsapp);
+            animation: bounceFab 2s infinite;
+        }
+
+        .fab-whatsapp:hover {
+            background: #1ebe5d;
+            transform: scale(1.1);
+            color: #fff;
+            animation: none;
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.8s all ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--footer-bg);
+            color: #fff;
+            padding: 80px 0 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: 0.3s;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+            padding-left: 8px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Layout & Animation Fixes */
+        @keyframes floatBlob {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(-20px) scale(1.05); }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .hero-section { padding: 80px 0 40px; }
+        }
+        
+        @media (min-width: 768px) {
+            .col-md-2-4 { flex: 0 0 auto; width: 20%; }
+        }
+    </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#navContent" data-bs-offset="100">
+
+    <div class="bg-pattern"></div>
+
+    <audio id="successSound" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3"
+        preload="auto"></audio>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="javascript:void(0)" onclick="location.reload()">DAIVIK<span
+                    style="color:var(--primary-dark)">INSURANCE</span></a>
+
+            <div class="d-flex align-items-center ms-auto d-lg-none">
+                <button class="theme-btn" onclick="toggleTheme()"><i class="fa-solid fa-moon"
+                        id="theme-icon-mobile"></i></button>
+                <button class="navbar-toggler border-0 p-0 ms-2" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navContent">
+                    <i class="fa-solid fa-bars-staggered" style="color: var(--primary); font-size: 24px;"></i>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse" id="navContent">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#step-1">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#advantage">Advantage</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#help">Support</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <button class="theme-btn d-none d-lg-block" onclick="toggleTheme()" title="Toggle Dark Mode">
+                        <i class="fa-solid fa-moon" id="theme-icon"></i>
+                    </button>
+                    <div class="me-4 d-none d-lg-block small text-end" style="line-height: 1.2;">
+                        <span class="text-muted fw-bold">Call an Expert</span><br>
+                        <strong style="color: var(--secondary); font-size: 16px;">1800-208-8787</strong>
+                    </div>
+                    <a href="./admin.html" target="_blank" class="btn-login"><i
+                            class="fa-solid fa-shield-halved me-2"></i>Admin Panel</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="main-flow">
+        <section id="step-1" class="container hero-section reveal active">
+            <span class="hero-badge"><i class="fa-solid fa-users me-2"></i> Over <span id="counter"
+                    style="font-weight: 800;">10,000</span> Happy Customers</span>
+            <h1 class="hero-title">Secure Your Future With <br><span>Premium Insurance</span></h1>
+            <p class="text-muted mb-5 fs-5" style="max-width: 600px; margin: 0 auto;">Select your insurance type. Our
+                certified experts will visit your home to provide personalized, hassle-free quotes.</p>
+
+            <div class="row g-4 justify-content-center mt-2">
+                <div class="col-6 col-md-3">
+                    <div class="insurance-card" data-tilt data-tilt-max="15" data-tilt-speed="400"
+                        data-tilt-glare="true" data-tilt-max-glare="0.2" onclick="startFlow('Car')">
+                        <span class="discount-tag">5% OFF</span>
+                        <div class="icon-wrapper"><i class="fa-solid fa-car-side"></i></div>
+                        <h6>Car Insurance</h6>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="insurance-card" data-tilt data-tilt-max="15" data-tilt-speed="400"
+                        data-tilt-glare="true" data-tilt-max-glare="0.2" onclick="startFlow('Bike')">
+                        <span class="discount-tag" style="background: linear-gradient(135deg, #f59e0b, #d97706);">8%
+                            OFF</span>
+                        <div class="icon-wrapper"><i class="fa-solid fa-motorcycle"></i></div>
+                        <h6>Bike Insurance</h6>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="insurance-card" data-tilt data-tilt-max="15" data-tilt-speed="400"
+                        data-tilt-glare="true" data-tilt-max-glare="0.2" onclick="startFlow('Health')">
+                        <span class="discount-tag"
+                            style="background: linear-gradient(135deg, #ef4444, #dc2626); font-size:9px;">NO MED
+                            TEST</span>
+                        <div class="icon-wrapper"><i class="fa-solid fa-heart-pulse"></i></div>
+                        <h6>Health Insurance</h6>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="insurance-card" data-tilt data-tilt-max="15" data-tilt-speed="400"
+                        data-tilt-glare="true" data-tilt-max-glare="0.2" onclick="startFlow('Truck')">
+                        <div class="icon-wrapper"><i class="fa-solid fa-truck-moving"></i></div>
+                        <h6>Truck Insurance</h6>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Form Section -->
+        <section id="step-2" class="container hero-section d-none">
+            <div class="glass-box text-start shadow-lg">
+                <button class="btn btn-sm text-decoration-none p-0 mb-4 fw-bold"
+                    style="color: var(--primary); transition:0.3s" onmouseover="this.style.transform='translateX(-5px)'"
+                    onmouseout="this.style.transform='translateX(0)'" onclick="showStep(1)">
+                    <i class="fa-solid fa-arrow-left me-2"></i> Back to Products
+                </button>
+                <h3 class="fw-bold mb-4" id="form-title" style="color: var(--secondary);">Enter Visit Details</h3>
+
+                <form id="contactForm" onsubmit="event.preventDefault(); submitToSync();">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="small fw-bold text-muted mb-2">Full Name <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" id="custName" class="form-control" placeholder="Enter full name"
+                                required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="small fw-bold text-muted mb-2">Mobile Number <span
+                                    class="text-danger">*</span></label>
+                            <input type="tel" id="custPhone" class="form-control" placeholder="10 Digit Number"
+                                pattern="[0-9]{10}" required
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,10)">
+                        </div>
+
+                        <div id="health-fields" class="d-none row g-4 p-0 m-0">
+                            <div class="col-md-6">
+                                <label class="small fw-bold text-muted mb-2">Current Age <span
+                                        class="text-danger">*</span></label>
+                                <input type="number" id="custAge" class="form-control" placeholder="E.g. 35" min="18"
+                                    max="100">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="small fw-bold text-muted mb-2">Any Medical History?</label>
+                                <input type="text" id="custMedical" class="form-control" placeholder="Diabetes/BP/None">
+                            </div>
+                        </div>
+
+                        <div id="vehicle-field" class="col-md-12 d-none">
+                            <label class="small fw-bold text-muted mb-2">Vehicle Registration Number <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" id="vNo" class="form-control text-uppercase"
+                                placeholder="E.g. UP 80 AB 1234">
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="small fw-bold mb-2" style="color: var(--primary);">Full Visit Address <span
+                                    class="text-danger">*</span></label>
+                            <textarea id="custAddr" class="form-control" rows="3"
+                                placeholder="Enter complete address with landmark..." required></textarea>
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn-submit-pb" id="submitBtn">
+                                SCHEDULE HOME VISIT <i class="fa-solid fa-paper-plane ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <section id="advantage" class="advantage-section container reveal">
+        <div class="section-header">
+            <h2 class="advantage-title">The Daivik Advantage</h2>
+            <p class="text-muted fs-5">When you buy insurance from us, you get more than just financial safety.</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-2-4 col-6">
+                <div class="adv-card">
+                    <i class="fa-solid fa-tags adv-icon"></i>
+                    <h5>Best Prices</h5>
+                    <p class="text-muted small mb-0">Guaranteed Lowest</p>
+                </div>
+            </div>
+            <div class="col-md-2-4 col-6">
+                <div class="adv-card">
+                    <i class="fa-solid fa-scale-balanced adv-icon"></i>
+                    <h5>Unbiased</h5>
+                    <p class="text-muted small mb-0">Advice First</p>
+                </div>
+            </div>
+            <div class="col-md-2-4 col-6">
+                <div class="adv-card">
+                    <i class="fa-solid fa-certificate adv-icon"></i>
+                    <h5>Reliable</h5>
+                    <p class="text-muted small mb-0">IRDAI Regulated</p>
+                </div>
+            </div>
+            <div class="col-md-2-4 col-6">
+                <div class="adv-card">
+                    <i class="fa-solid fa-clipboard-check adv-icon"></i>
+                    <h5>Claims</h5>
+                    <p class="text-muted small mb-0">Stress-free Process</p>
+                </div>
+            </div>
+            <div class="col-md-2-4 col-6">
+                <div class="adv-card">
+                    <i class="fa-solid fa-headset adv-icon"></i>
+                    <h5>Happy Help</h5>
+                    <p class="text-muted small mb-0">24/7 Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Functional FAQ Section -->
+    <section id="faq" class="container reveal">
+        <div class="faq-section px-4 px-md-5">
+            <div class="row align-items-center">
+                <div class="col-md-5 mb-4 mb-md-0">
+                    <h2 class="advantage-title mb-3">Frequently Asked Questions</h2>
+                    <p class="text-muted mb-4">Clear all your doubts before you choose the best plan for you and your
+                        family.</p>
+                    <div style="font-size: 150px; color: var(--primary); opacity: 0.8; animation: floatBlob 6s infinite alternate; text-align: center; margin: 20px 0;">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header"><button class="accordion-button" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq1">What is a Home Visit?</button></h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">A certified Daivik expert will visit your home at your
+                                    convenience, explain all available plans, and help you buy the insurance instantly.
+                                    No hidden fees.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq2">How long does the claim process
+                                    take?</button></h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">With our stress-free claims assistance, most health and
+                                    motor claims are processed and settled within 48-72 hours of document submission.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq3">Do I need a medical test for Health
+                                    Insurance?</button></h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">Not always! We offer special comprehensive health plans for
+                                    individuals up to 45 years of age that do not require any prior medical testing.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="help" class="py-5 container reveal my-5">
+        <div
+            class="row align-items-center rounded-4 shadow-sm border p-4 p-md-5 position-relative overflow-hidden help-block">
+            <div class="col-md-6 mb-4 mb-md-0 z-2">
+                <h2 class="fw-bold mb-4" style="color: var(--secondary);">Need Instant Help?</h2>
+                <p class="text-muted mb-4">Our dedicated team is ready to answer your questions and guide you through
+                    your insurance journey.</p>
+
+                <a href="mailto:daivikinsurance@gmail.com"
+                    class="card p-3 mb-3 border text-decoration-none d-flex flex-row align-items-center shadow-sm help-card"
+                    style="transition:0.3s; background: rgba(255,255,255,0.05);"
+                    onmouseover="this.style.borderColor='var(--primary)'"
+                    onmouseout="this.style.borderColor='var(--glass-border)'">
+                    <div class="icon-wrapper my-0 me-3 shadow-sm"
+                        style="width:50px; height:50px; background:var(--card-bg);"><i
+                            class="fa fa-envelope text-primary m-0" style="font-size:20px;"></i></div>
+                    <div><small class="text-muted fw-bold">Email Us</small><br><strong
+                            style="color:var(--secondary)">daivikinsurance@gmail.com</strong></div>
+                </a>
+
+                <a href="tel:9068985302"
+                    class="card p-3 border text-decoration-none d-flex flex-row align-items-center shadow-sm help-card"
+                    style="transition:0.3s; background: rgba(255,255,255,0.05);"
+                    onmouseover="this.style.borderColor='var(--whatsapp)'"
+                    onmouseout="this.style.borderColor='var(--glass-border)'">
+                    <div class="icon-wrapper my-0 me-3 shadow-sm"
+                        style="width:50px; height:50px; background:var(--card-bg);"><i
+                            class="fa fa-phone text-success m-0" style="font-size:20px;"></i></div>
+                    <div><small class="text-muted fw-bold">Call Support</small><br><strong
+                            style="color:var(--secondary)">+91 9068985302</strong></div>
+                </a>
+            </div>
+            <div class="col-md-6 text-center z-2">
+                <div
+                    style="position:absolute; width:300px; height:300px; background:rgba(37,99,235,0.05); border-radius:50%; top:50%; left:75%; transform:translate(-50%,-50%); z-index:-1;">
+                </div>
+                <img src="brand.png" alt="Daivik Support" class="img-fluid"
+                    style="max-height: 350px; border-radius: 20px; transition: transform 0.5s;"
+                    onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Action Button -->
+    <div class="fab-container">
+        <a href="https://wa.me/919068985302?text=Hello%20Daivik%20Insurance,%20I%20need%20help." target="_blank"
+            class="fab-btn fab-whatsapp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <a class="navbar-brand text-white mb-3 d-block" style="font-size: 26px; letter-spacing:1px;"
+                        href="#">DAIVIK<span style="color: var(--accent)">INSURANCE</span></a>
+                    <p class="text-white-50 mt-3 pe-md-4">Providing secure, reliable, and premium insurance plans for
+                        you and your family right at your doorstep.</p>
+                </div>
+                <div class="col-md-2 col-6 mb-4">
+                    <h6 class="mb-4 fw-bold text-uppercase" style="letter-spacing:1px;">Insurance</h6>
+                    <ul class="footer-links">
+                        <li><a href="javascript:void(0)" onclick="startFlow('Car')">Car Insurance</a></li>
+                        <li><a href="javascript:void(0)" onclick="startFlow('Bike')">Bike Insurance</a></li>
+                        <li><a href="javascript:void(0)" onclick="startFlow('Health')">Health Insurance</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 col-6 mb-4">
+                    <h6 class="mb-4 fw-bold text-uppercase" style="letter-spacing:1px;">Resources</h6>
+                    <ul class="footer-links">
+                        <li><a href="#advantage">Articles</a></li>
+                        <li><a href="#faq">FAQs</a></li>
+                        <li><a href="#help">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6 class="mb-4 fw-bold text-uppercase" style="letter-spacing:1px;">Follow Us</h6>
+                    <div class="social-icons mb-4">
+                        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-middle-strip row align-items-center py-4 border-top border-bottom border-secondary mt-2 mb-4"
+                style="background:rgba(255,255,255,0.02)">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <span class="text-white-50 me-3">Payment Methods:</span>
+                    <i class="fab fa-cc-visa fa-2x ms-2 text-white"></i>
+                    <i class="fab fa-cc-mastercard fa-2x ms-3 text-white"></i>
+                    <span class="ms-3 fw-bold fs-5 text-white">UPI</span>
+                </div>
+                <div class="col-md-6 text-md-end text-white-50">
+                    Secured with PCI-DSS <i class="fa fa-shield-alt ms-2 text-success"></i>
+                </div>
+            </div>
+
+            <p class="text-center small text-white-50 mb-0">© 2026 daivikinsurance.com. All Rights Reserved. Built with
+                ❤️</p>
+        </div>
+    </footer>
+
+    <!-- 3D Card Tilt Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js" crossorigin="anonymous"
+        referrerpolicy="no-referrer"></script>
+    <!-- Toastify JS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+
+    <script>
+        let flowType = "";
+
+        // Dark Mode Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+
+            // Update Icons
+            const icon = document.getElementById('theme-icon');
+            const iconMobile = document.getElementById('theme-icon-mobile');
+
+            if (newTheme === 'dark') {
+                icon.classList.replace('fa-moon', 'fa-sun');
+                iconMobile.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                icon.classList.replace('fa-sun', 'fa-moon');
+                iconMobile.classList.replace('fa-sun', 'fa-moon');
+            }
+
+            // Advanced Toast Notification
+            Toastify({
+                text: `${newTheme === 'dark' ? 'Dark' : 'Light'} Mode Activated`,
+                duration: 2000, gravity: "bottom", position: "center",
+                style: { background: newTheme === 'dark' ? "#333" : "#2563eb", borderRadius: "10px", fontWeight: "600" }
+            }).showToast();
+        }
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+        // Number Counter
+        function animateValue(id, start, end, duration) {
+            if (start === end) return;
+            let range = end - start;
+            let current = start;
+            let increment = end > start ? 100 : -100;
+            let stepTime = Math.abs(Math.floor(duration / (range / 100)));
+            let obj = document.getElementById(id);
+            let timer = setInterval(function () {
+                current += increment;
+                obj.innerHTML = current.toLocaleString() + "+";
+                if (current >= end) {
+                    clearInterval(timer);
+                    obj.innerHTML = end.toLocaleString() + "+";
+                }
+            }, stepTime);
+        }
+        setTimeout(() => { animateValue("counter", 8000, 10000, 2000); }, 500);
+
+        // Track Visit
+        document.addEventListener("DOMContentLoaded", () => {
+            fetch('http://localhost:3000/api/visit').catch(e => console.log("Visit tracking error"));
+        });
+
+        // Form Flow Handling
+        function showStep(s) {
+            document.querySelectorAll('#main-flow section').forEach(sec => sec.classList.add('d-none'));
+            let targetSec = document.getElementById('step-' + s);
+            targetSec.classList.remove('d-none');
+            targetSec.style.animation = "slideUp 0.5s ease";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startFlow(type) {
+            flowType = type;
+            document.getElementById('form-title').innerText = type + " Insurance Home Visit";
+
+            document.getElementById('health-fields').classList.toggle('d-none', type !== 'Health');
+            if (type === 'Health') { document.getElementById('custAge').setAttribute('required', 'true'); }
+            else { document.getElementById('custAge').removeAttribute('required'); }
+
+            document.getElementById('vehicle-field').classList.toggle('d-none', type === 'Health');
+            if (type !== 'Health') { document.getElementById('vNo').setAttribute('required', 'true'); }
+            else { document.getElementById('vNo').removeAttribute('required'); }
+
+            showStep(2);
+        }
+
+        function submitToSync() {
+            const name = document.getElementById('custName').value;
+            const phone = document.getElementById('custPhone').value;
+            const addr = document.getElementById('custAddr').value;
+            const btn = document.getElementById('submitBtn');
+
+            let extraInfo = (flowType === 'Health') ?
+                `Age: ${document.getElementById('custAge').value}, Med: ${document.getElementById('custMedical').value}` :
+                `Vehicle No: ${document.getElementById('vNo').value.toUpperCase()}`;
+
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin me-2"></i> SCHEDULING...';
+            btn.disabled = true;
+
+            const payload = { type: flowType, name: name, phone: phone, info: extraInfo, address: addr };
+
+            fetch('http://localhost:3000/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            })
+                .then(response => {
+                    if (!response.ok) throw new Error("Network error");
+                    return response.json();
+                })
+                .then(data => {
+                    document.getElementById('successSound').play().catch(e => { });
+
+                    // Advanced Toast Instead of SweetAlert blocking
+                    Toastify({
+                        text: "✅ Request Sent Successfully! Our expert will call you.",
+                        duration: 4000, gravity: "top", position: "center",
+                        style: { background: "#10b981", borderRadius: "10px", fontSize: "16px", fontWeight: "600", padding: "15px 30px" }
+                    }).showToast();
+
+                    setTimeout(() => { location.reload(); }, 3500);
+                })
+                .catch(err => {
+                    console.error(err);
+                    btn.innerHTML = 'SCHEDULE HOME VISIT <i class="fa-solid fa-paper-plane ms-2"></i>';
+                    btn.disabled = false;
+                    Toastify({
+                        text: "❌ Connection Error. Is the backend running?",
+                        duration: 3000, gravity: "top", position: "center",
+                        style: { background: "#ef4444", borderRadius: "10px", fontWeight: "600" }
+                    }).showToast();
+                });
+        }
+
+        // Navbar Auto-Collapse on Mobile
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function () {
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                let navContent = document.getElementById('navContent');
+                if (navContent.classList.contains('show')) {
+                    new bootstrap.Collapse(navContent).hide();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
